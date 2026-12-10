@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>My Guestbook</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #eef2f7;
+            margin: 40px;
+        }
+
+        .container {
+            width: 600px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1,
+        h2 {
+            text-align: center;
+            color: #2563eb;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #2563eb;
+            color: white;
+            padding: 12px;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .guest {
+            background: #eaf2ff;
+            padding: 15px;
+            margin-top: 15px;
+            border-left: 5px solid #2563eb;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>My Guestbook</h1>
+
+        <h2>Enter Your Details</h2>
+
+        <!-- Guestbook Form -->
+
+        <form action="/add" method="POST">
+
+            <input type="text" name="name" placeholder="Enter your name" required>
+
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <textarea name="message" placeholder="Write your message" required></textarea>
+
+            <button type="submit">
+                Submit Message
+            </button>
+
+        </form>
+
+
+        <hr>
+
+        <h2>Guestbook Messages</h2>
+
+        <!-- Display Submitted Messages -->
+
+        {% for guest in guests %}
+
+        <div class="guest">
+
+            <h3>{{ guest.name }}</h3>
+
+            <p>{{ guest.email }}</p>
+
+            <p>{{ guest.message }}</p>
+
+        </div>
+
+        {% else %}
+
+        <p style="text-align:center;">
+            No messages yet. Be the first to sign!
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+
+</html>
